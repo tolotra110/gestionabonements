@@ -268,7 +268,7 @@ export default function AbonnementTable({
 
       <AlertDialog
         open={Boolean(abonnementASupprimer)}
-        onOpenChange={(open) => {
+        onOpenChange={(open: boolean) => {
           if (!open) setAbonnementASupprimer(null);
         }}
       >

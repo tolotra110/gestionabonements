@@ -309,7 +309,7 @@ function ModifierOperationDialog({
   };
 
   return (
-    <Dialog open onOpenChange={(open) => !open && onClose()}>
+    <Dialog open onOpenChange={(open: boolean) => !open && onClose()}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Modifier l’opération</DialogTitle>
@@ -813,7 +813,7 @@ export default function Caisse() {
 
       <Dialog
         open={Boolean(operationAVisualiser)}
-        onOpenChange={(open) => {
+        onOpenChange={(open: boolean) => {
           if (!open) setOperationAVisualiser(null);
         }}
       >
@@ -841,7 +841,7 @@ export default function Caisse() {
 
       <AlertDialog
         open={Boolean(operationASupprimer)}
-        onOpenChange={(open) => {
+        onOpenChange={(open: boolean) => {
           if (!open) setOperationASupprimer(null);
         }}
       >
