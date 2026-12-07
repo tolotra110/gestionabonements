@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Sidebare } from "../../components/Sidebar/Sidebare";
 import Navbar from "../../components/Navbar/Navbar";
 import { Card } from "../../components/Card/Card";
-import OffreBarChart from "../Chart/OffreBarChart";
+import RevenueChart from "../Chart/RevenueChart";
 import AbonnementChart from "../Chart/Abonnementchart";
 import { clientService } from "../../services/clientService";
 import { abonnementService } from "../../services/abonnementService";
@@ -62,7 +62,7 @@ export default function Dashboard() {
           </div>
 
           <div className="mt-2 flex  gap-12">
-            <OffreBarChart abonnements={abonnements} />
+            <RevenueChart />
             <AbonnementChart abonnements={abonnements} />
           </div>
         </div>

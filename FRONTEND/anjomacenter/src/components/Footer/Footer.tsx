@@ -20,22 +20,6 @@ export default function Footer() {
               Internet rapide et sécurisée à Anjoma, Fianarantsoa.
             </p>
           </div>
-
-           <div>
-            <h3 className="font-bold text-white">Nos offres</h3>
-            <ul className="mt-5 space-y-3 text-sm text-white">
-              <li>1 Heure — 500 Ar</li>
-              <li>2 Heures — 1 000 Ar</li>
-              <li>5 Heure — 2 000 Ar</li>
-              <li>10 Heure — 4 000 Ar</li>
-               <li>1 mois — 35 000 Ar</li>
-              <li>Options 1-(35 0000 Ar Annuelle)</li>
-              <li>Options 2-LMVD(9 6000 Ar matin)</li>
-              <li>Options 3-LMVD(9 6000 Ar  midi)</li>
-              <li>Options 4 -MJS(9 6000 Ar  matin)</li>
-              <li>Options 5-MJS(9 6000 Ar midi)</li>
-            </ul>
-          </div>
           <div >
             <h3 className="font-bold text-white">Contact</h3>
             <ul className="mt-5 space-y-4 text-sm text-white">

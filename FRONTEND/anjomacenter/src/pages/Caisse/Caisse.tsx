@@ -66,7 +66,6 @@ import { caisseService } from "../../services/caisseService";
 import type {
   CaisseOperation,
   CaisseOperationInput,
-  CaisseOperationType,
 } from "../../types/Caisse";
 
 const parseMontant = (valeur: number | string) => {
@@ -89,7 +88,24 @@ const dateDuJour = () => {
   return `${maintenant.getFullYear()}-${mois}-${jour}`;
 };
 
-type CaisseOperationAvecSolde = CaisseOperation & { solde: number };
+const parseMotifMontants = (motif: string) => {
+  const match = motif.match(/^R:([\d.]+)\|D:([\d.]+)\|(.*)$/);
+  if (match) {
+    return {
+      montantRecette: Number(match[1]),
+      montantDepense: Number(match[2]),
+      motifUtilisateur: match[3],
+    };
+  }
+  return { montantRecette: 0, montantDepense: 0, motifUtilisateur: motif };
+};
+
+type CaisseOperationAvecSolde = CaisseOperation & {
+  solde: number;
+  montantRecette: number;
+  montantDepense: number;
+  motifUtilisateur: string;
+};
 
 function Statistique({
   titre,
@@ -116,43 +132,52 @@ function Statistique({
 }
 
 function FormulaireOperation({
-  type,
   onCreated,
 }: {
-  type: CaisseOperationType;
   onCreated: () => Promise<void>;
 }) {
-  const recette = type === "RECETTE";
-  const [montant, setMontant] = useState("");
+  const [recette, setRecette] = useState("");
+  const [depense, setDepense] = useState("");
   const [motif, setMotif] = useState("");
+  const [date, setDate] = useState(dateDuJour());
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const ajouter = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const montantNumerique = Number(montant);
-    if (!Number.isFinite(montantNumerique) || montantNumerique <= 0) {
-      setError("Saisissez un montant supérieur à 0.");
+    const recetteNumerique = Number(recette);
+    const depenseNumerique = Number(depense);
+
+    if (!Number.isFinite(recetteNumerique) || recetteNumerique < 0) {
+      setError("Saisissez un montant de recette valide.");
       return;
     }
-    if (!motif.trim()) {
-      setError("Le motif est obligatoire.");
+    if (!Number.isFinite(depenseNumerique) || depenseNumerique < 0) {
+      setError("Saisissez un montant de dépense valide.");
+      return;
+    }
+
+    const soldeNet = recetteNumerique - depenseNumerique;
+    if (soldeNet === 0) {
+      setError("Le solde est nul (recette = dépense), aucune opération à enregistrer.");
       return;
     }
 
     const operation: CaisseOperationInput = {
-      type,
-      montant: montantNumerique,
-      date_operation: dateDuJour(),
-      motif: motif.trim(),
+      type: soldeNet > 0 ? "RECETTE" : "DEPENSE",
+      montant: Math.abs(soldeNet),
+      date_operation: date,
+      motif: `R:${recetteNumerique}|D:${depenseNumerique}|${motif.trim()}`,
     };
 
     try {
       setSaving(true);
       setError(null);
       await caisseService.create(operation);
-      setMontant("");
+      setRecette("");
+      setDepense("");
       setMotif("");
+      setDate(dateDuJour());
       await onCreated();
     } catch (e) {
       setError(e instanceof Error ? e.message : "Impossible d’enregistrer l’opération.");
@@ -166,47 +191,60 @@ function FormulaireOperation({
       <CardHeader className="pb-4">
         <div className="flex items-center gap-2">
           <span className="flex size-8 items-center justify-center rounded-full bg-blue-600 text-white">
-            {recette ? <Plus className="size-4" /> : <ArrowDown className="size-4" />}
+            <Plus className="size-4" />
           </span>
           <div>
-            <CardTitle className="text-base font-semibold">
-              Formulaire {recette ? "recette" : "dépense"}
-            </CardTitle>
+            <CardTitle className="text-base font-semibold">Nouvelle opération de caisse</CardTitle>
             <CardDescription className="text-xs">
-              {recette ? "Ajouter une recette ponctuelle" : "Enregistrer une dépense"}
+              Enregistrez une recette, une dépense ou les deux en une seule saisie.
             </CardDescription>
           </div>
         </div>
       </CardHeader>
       <CardContent>
         <form onSubmit={ajouter} className="space-y-3">
-          <div className="space-y-1.5">
-            <label htmlFor={`${type}-montant`} className="text-sm font-medium">
-              Montant (Ar)
-            </label>
-            <Input
-              id={`${type}-montant`}
-              type="number"
-              min="0.01"
-              step="any"
-              required
-              value={montant}
-              onChange={(event) => setMontant(event.target.value)}
-              placeholder="Saisir le montant"
-              className="focus-visible:border-blue-600 focus-visible:ring-blue-600/20"
-            />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <label htmlFor="caisse-recette" className="text-sm font-medium">
+                Recette (Ar)
+              </label>
+              <Input
+                id="caisse-recette"
+                type="number"
+                min="0"
+                step="any"
+                value={recette}
+                onChange={(event) => setRecette(event.target.value)}
+                placeholder="0"
+                className="focus-visible:border-blue-600 focus-visible:ring-blue-600/20"
+              />
+            </div>
+            <div className="space-y-1.5">
+              <label htmlFor="caisse-depense" className="text-sm font-medium">
+                Dépense (Ar)
+              </label>
+              <Input
+                id="caisse-depense"
+                type="number"
+                min="0"
+                step="any"
+                value={depense}
+                onChange={(event) => setDepense(event.target.value)}
+                placeholder="0"
+                className="focus-visible:border-blue-600 focus-visible:ring-blue-600/20"
+              />
+            </div>
           </div>
           <div className="space-y-1.5">
-            <label htmlFor={`${type}-motif`} className="text-sm font-medium">
+            <label htmlFor="caisse-motif" className="text-sm font-medium">
               Motif
             </label>
             <Input
-              id={`${type}-motif`}
-              required
+              id="caisse-motif"
               maxLength={300}
               value={motif}
               onChange={(event) => setMotif(event.target.value)}
-              placeholder={recette ? "Ex. Vente de produits" : "Ex. Achat de fournitures"}
+              placeholder="Ex. Vente de produits, achat de fournitures..."
               className="focus-visible:border-blue-600 focus-visible:ring-blue-600/20"
             />
           </div>
@@ -221,7 +259,7 @@ function FormulaireOperation({
             className="w-full bg-blue-600 text-white hover:bg-blue-700"
           >
             <Plus />
-            {saving ? "Enregistrement..." : `Ajouter ${recette ? "une recette" : "une dépense"}`}
+            {saving ? "Enregistrement..." : "Enregistrer"}
           </Button>
         </form>
       </CardContent>
@@ -247,8 +285,8 @@ function ModifierOperationDialog({
   const enregistrer = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const montantNumerique = Number(montant);
-    if (!Number.isFinite(montantNumerique) || montantNumerique <= 0 || !motif.trim()) {
-      setError("Saisissez un montant valide et un motif.");
+    if (!Number.isFinite(montantNumerique) || montantNumerique <= 0) {
+      setError("Saisissez un montant valide.");
       return;
     }
 
@@ -304,7 +342,6 @@ function ModifierOperationDialog({
             <label htmlFor="caisse-edit-motif" className="text-sm font-medium">Motif</label>
             <Input
               id="caisse-edit-motif"
-              required
               maxLength={300}
               value={motif}
               onChange={(event) => setMotif(event.target.value)}
@@ -378,25 +415,28 @@ export default function Caisse() {
   }, [operationAImprimer]);
 
   const operationsAvecSolde = useMemo(() => {
-    const chronologiques = [...operations].sort(
+    const operationsChronologiques = [...operations].sort(
       (a, b) =>
         a.date_operation.localeCompare(b.date_operation) ||
         a.source.localeCompare(b.source) ||
         a.source_id - b.source_id
     );
-    const soldes = new Map<string, number>();
-    let solde = 0;
-
-    for (const operation of chronologiques) {
-      const montant = parseMontant(operation.montant);
-      solde += operation.type === "RECETTE" ? montant : -montant;
-      soldes.set(operation.id, solde);
-    }
-
-    return operations.map((operation) => ({
-      ...operation,
-      solde: soldes.get(operation.id) ?? 0,
-    }));
+    let soldeCumulatif = 0;
+    return operationsChronologiques.map((operation) => {
+      const { montantRecette, montantDepense, motifUtilisateur } = parseMotifMontants(operation.motif);
+      const recette =
+        montantRecette > 0 ? montantRecette : operation.type === "RECETTE" ? parseMontant(operation.montant) : 0;
+      const depense =
+        montantDepense > 0 ? montantDepense : operation.type === "DEPENSE" ? parseMontant(operation.montant) : 0;
+      soldeCumulatif += recette - depense;
+      return {
+        ...operation,
+        solde: soldeCumulatif,
+        montantRecette: recette,
+        montantDepense: depense,
+        motifUtilisateur,
+      };
+    });
   }, [operations]);
 
   const operationsPeriode = useMemo(
@@ -413,8 +453,8 @@ export default function Caisse() {
     () =>
       operationsPeriode.reduce(
         (total, operation) => {
-          if (operation.type === "RECETTE") total.recettes += parseMontant(operation.montant);
-          else total.depenses += parseMontant(operation.montant);
+          total.recettes += operation.montantRecette;
+          total.depenses += operation.montantDepense;
           return total;
         },
         { recettes: 0, depenses: 0 }
@@ -426,15 +466,15 @@ export default function Caisse() {
     const recherche = search.trim().toLocaleLowerCase("fr");
     return operationsPeriode
       .filter((operation) =>
-        `${operation.motif} ${operation.client ?? ""} ${operation.type}`
+        `${operation.motifUtilisateur} ${operation.client ?? ""} ${operation.type}`
           .toLocaleLowerCase("fr")
           .includes(recherche)
       )
       .sort(
         (a, b) =>
-          b.date_operation.localeCompare(a.date_operation) ||
-          b.source.localeCompare(a.source) ||
-          b.source_id - a.source_id
+          a.date_operation.localeCompare(b.date_operation) ||
+          a.source.localeCompare(b.source) ||
+          a.source_id - b.source_id
       );
   }, [operationsPeriode, search]);
 
@@ -458,9 +498,9 @@ export default function Caisse() {
       ...operationsVisibles.map((operation, index) => [
         String(index + 1).padStart(3, "0"),
         formatDate(operation.date_operation),
-        operation.motif,
-        operation.type === "DEPENSE" ? parseMontant(operation.montant) : 0,
-        operation.type === "RECETTE" ? parseMontant(operation.montant) : 0,
+        operation.motifUtilisateur,
+        operation.montantDepense,
+        operation.montantRecette,
         operation.solde,
       ]),
     ];
@@ -644,16 +684,16 @@ export default function Caisse() {
                           {formatDate(operation.date_operation)}
                         </TableCell>
                         <TableCell className="max-w-[360px] px-4">
-                          <span className="block truncate">{operation.motif}</span>
+                          <span className="block truncate">{operation.motifUtilisateur}</span>
                           {operation.client && (
                             <span className="block truncate text-xs text-muted-foreground">{operation.client}</span>
                           )}
                         </TableCell>
                         <TableCell className="whitespace-nowrap px-4 text-right tabular-nums">
-                          {formatMontant(operation.type === "DEPENSE" ? parseMontant(operation.montant) : 0)}
+                          {formatMontant(operation.montantDepense)}
                         </TableCell>
                         <TableCell className="whitespace-nowrap px-4 text-right tabular-nums">
-                          {formatMontant(operation.type === "RECETTE" ? parseMontant(operation.montant) : 0)}
+                          {formatMontant(operation.montantRecette)}
                         </TableCell>
                         <TableCell className="whitespace-nowrap px-4 text-right font-semibold tabular-nums text-slate-900">
                           {formatMontant(operation.solde)}
@@ -747,10 +787,7 @@ export default function Caisse() {
             </div>
           </Card>
 
-          <section className="grid gap-4 lg:grid-cols-2" aria-label="Ajouter une opération">
-            <FormulaireOperation type="RECETTE" onCreated={load} />
-            <FormulaireOperation type="DEPENSE" onCreated={load} />
-          </section>
+          <FormulaireOperation onCreated={load} />
         </main>
       </div>
 
@@ -759,7 +796,7 @@ export default function Caisse() {
           <h1 className="text-2xl font-bold">Opération de caisse</h1>
           <p className="mt-6"><strong>Type :</strong> {operationAImprimer.type === "RECETTE" ? "Recette" : "Dépense"}</p>
           <p className="mt-3"><strong>Date :</strong> {formatDate(operationAImprimer.date_operation)}</p>
-          <p className="mt-3"><strong>Motif :</strong> {operationAImprimer.motif}</p>
+          <p className="mt-3"><strong>Motif :</strong> {operationAImprimer.motifUtilisateur}</p>
           <p className="mt-3"><strong>Montant :</strong> {formatMontant(parseMontant(operationAImprimer.montant))}</p>
           <p className="mt-3"><strong>Solde après opération :</strong> {formatMontant(operationAImprimer.solde)}</p>
         </div>
@@ -789,7 +826,7 @@ export default function Caisse() {
             <dl className="grid gap-3 text-sm">
               <div><dt className="text-muted-foreground">Type</dt><dd className="font-medium">{operationAVisualiser.type === "RECETTE" ? "Recette" : "Dépense"}</dd></div>
               <div><dt className="text-muted-foreground">Date</dt><dd className="font-medium">{formatDate(operationAVisualiser.date_operation)}</dd></div>
-              <div><dt className="text-muted-foreground">Motif</dt><dd className="font-medium">{operationAVisualiser.motif}</dd></div>
+              <div><dt className="text-muted-foreground">Motif</dt><dd className="font-medium">{operationAVisualiser.motifUtilisateur}</dd></div>
               <div><dt className="text-muted-foreground">Montant</dt><dd className="font-medium">{formatMontant(parseMontant(operationAVisualiser.montant))}</dd></div>
               <div><dt className="text-muted-foreground">Solde après opération</dt><dd className="font-medium">{formatMontant(operationAVisualiser.solde)}</dd></div>
             </dl>
@@ -813,7 +850,7 @@ export default function Caisse() {
             <AlertDialogTitle>Supprimer cette opération ?</AlertDialogTitle>
             <AlertDialogDescription>
               {operationASupprimer
-                ? `« ${operationASupprimer.motif} » sera supprimée définitivement.`
+                ? `« ${operationASupprimer.motifUtilisateur} » sera supprimée définitivement.`
                 : "Cette action est définitive."}
             </AlertDialogDescription>
           </AlertDialogHeader>

@@ -12,10 +12,6 @@ interface CardFrontProps {
   className?: string;
 }
 
-/**
- * Recto de la carte d'abonné — proportions carte CR80 (85,6 × 54 mm).
- * Géométrie calée sur les visuels de référence (dossier anjoma-wifi-zone).
- */
 export const CardFront: React.FC<CardFrontProps> = ({ data, className = "" }) => {
   const rows: Array<{
     key: keyof SubscriberData;
@@ -68,7 +64,6 @@ export const CardFront: React.FC<CardFrontProps> = ({ data, className = "" }) =>
             <stop offset="100%" stopColor="#0038b8" stopOpacity="0" />
           </radialGradient>
 
-          {/* Vert lime des bandes et du croissant */}
           <linearGradient id="front-lime-grad" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stopColor="#7cd300" />
             <stop offset="50%" stopColor="#8ae000" />
@@ -248,25 +243,24 @@ export const CardFront: React.FC<CardFrontProps> = ({ data, className = "" }) =>
             );
           })}
 
-          {/* Bande lime inférieure (croissant effilé) */}
           <path
             d="M 0 408 C 90 452, 230 496, 365 506 C 500 516, 660 486, 860 468 L 860 477 C 660 497, 500 530, 360 518 C 220 506, 85 468, 0 449 Z"
             fill="url(#front-lime-grad)"
           />
 
-          {/* Liseré blanc sous la bande lime */}
+   
           <path
             d="M 0 449 C 85 468, 220 506, 360 518 C 500 530, 660 497, 860 477 L 860 486 C 660 506, 500 538, 360 526 C 215 514, 80 476, 0 460 Z"
             fill="#ffffff"
           />
 
-          {/* Vague bleu roi inférieure */}
+         
           <path
             d="M 0 460 C 80 476, 215 514, 360 526 C 500 538, 660 506, 860 486 L 860 543 L 0 543 Z"
             fill="url(#front-bottom-blue)"
           />
 
-          {/* Repli navy en bas à droite */}
+      
           <path d="M 465 543 C 595 508, 735 481, 860 464 L 860 543 Z" fill="#001557" opacity="0.52" />
         </g>
       </svg>

@@ -69,17 +69,15 @@ export default function Clientform() {
   }
 
   return (
-    <>
-      <div className="flex">
-        <Sidebare />
-
-        <div>
-          <Navbar />
-          <div className="min-h-screen pt-10">
-            <form
-              onSubmit={handleSubmit}
-              className="mx-auto h-full w-5/6 rounded-lg bg-white p-6 shadow-md"
-            >
+    <div className="flex min-h-screen bg-slate-50">
+      <Sidebare />
+      <div className="min-w-0 flex-1">
+        <Navbar />
+        <main className="p-4 sm:p-6">
+          <form
+            onSubmit={handleSubmit}
+            className="mx-auto w-full max-w-4xl rounded-lg bg-white p-4 shadow-md sm:p-6"
+          >
               <h1 className="text-xl font-bold">
                 {isEdit ? "Modifier le client" : "Information client"}
               </h1>
@@ -159,45 +157,37 @@ export default function Clientform() {
                     <div className="absolute m-1 h-10 w-12 rounded-md bg-blue-50 p-2">
                       <Wifi size={26} className="text-blue-500" />
                     </div>
-                    <select
+                    <input
+                      type="text"
                       value={abonnement}
                       onChange={(e) => setAbonnement(e.target.value)}
+                      placeholder="ex: Option 1, Offre horaire..."
                       className="m-1 h-10 w-112 rounded-md border border-gray-200 bg-white pl-16 outline-none focus:border-blue-500"
-                    >
-                      <option value="">Choisir un abonnement</option>
-                      <option value="Offre horaire">Offre horaire</option>
-                      <option value="Option 1">Option 1</option>
-                      <option value="Option 2">Option 2</option>
-                      <option value="Option 4">Option 4</option>
-                      <option value="Option 5">Option 5</option>
-                    </select>
+                    />
                   </div>
                 </div>
               </div>
 
-              <div className="mt-12 flex justify-end gap-3">
+              <div className="mt-8 flex flex-col-reverse justify-end gap-3 sm:flex-row">
                 <button
                   type="button"
                   onClick={navigateclient}
-                  className="w-45 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100"
+                  className="h-10 rounded-lg bg-blue-50 px-5 text-sm font-medium text-blue-700 hover:bg-blue-100 sm:w-40"
                 >
                   Annuler
                 </button>
-                <div className="relative flex">
-                  <Save size={25} className="absolute left-6 top-1 text-white" />
-                  <button
-                    type="submit"
-                    disabled={saving || loading}
-                    className="h-10 w-45 rounded-md bg-blue-600 py-2 text-white hover:bg-blue-700 focus:outline-none disabled:opacity-60"
-                  >
-                    {saving ? "Enregistrement..." : "Enregistrer"}
-                  </button>
-                </div>
+                <button
+                  type="submit"
+                  disabled={saving || loading}
+                  className="flex h-10 items-center justify-center gap-2 rounded-md bg-blue-600 px-5 text-sm text-white hover:bg-blue-700 focus:outline-none disabled:opacity-60 sm:w-40"
+                >
+                  <Save size={18} aria-hidden="true" />
+                  {saving ? "Enregistrement..." : "Enregistrer"}
+                </button>
               </div>
             </form>
-          </div>
+          </main>
         </div>
       </div>
-    </>
   );
 }

@@ -7,23 +7,48 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Dépendances
+node_modules/
+dist/
+dist-ssr/
 *.local
 
+# Variables d'environnement (secrets, clés DB, Supabase, JWT, etc.)
 .env
+.env.*
+!.env.example
 
 # Base PostgreSQL locale de développement (Docker)
-.dev-db
+.dev-db/
 
-# Editor directories and files
+# Editor / IDE
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# Tests / Couverture
+coverage/
+.nyc_output/
+
+# Cache
+.eslintcache
+*.tsbuildinfo
+
+# Fichiers temporaires
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Base de données locale
+*.sqlite
+*.db
+
+# OS
+Thumbs.db

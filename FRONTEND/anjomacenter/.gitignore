@@ -1,24 +1,64 @@
+# Variables d'environnement (secrets, clés API, Supabase, etc.)
+.env
+.env.*
+!.env.example
+
+# Dépendances Node.js
+node_modules/
+
+# Fichiers de compilation / build
+dist/
+build/
+*.local
+
 # Logs
-logs
-*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-lerna-debug.log*
+*.log
 
-node_modules
-dist
-dist-ssr
-*.local
+# IDE / Editeurs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
 
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# OS
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+Thumbs.db
+
+# Tests / Couverture
+coverage/
+.nyc_output/
+
+# Cache divers
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+.vite/
+
+# Fichiers temporaires
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Base de données locale (si SQLite utilisé)
+*.sqlite
+*.db
+
+# Vercel / Netlify
+.vercel
+.netlify
+
+# TypeScript
+*.tsbuildinfo
+
+# PWA / Workbox
+workbox-*.js
+sw.js
+
+# Bundles / artefacts
+*.tgz

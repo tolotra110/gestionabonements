@@ -57,6 +57,62 @@ export const currentUser = (req, res) => {
   res.json({ user: req.user });
 };
 
+export const updateProfile = async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const { email, currentPassword, newPassword } = req.body;
+
+    if (!email || typeof email !== 'string') {
+      return res.status(400).json({ message: 'Email requis' });
+    }
+    const emailLower = email.trim().toLowerCase();
+
+    const { rows } = await query(
+      'SELECT id, email, password_hash FROM auth_users WHERE id = $1',
+      [userId]
+    );
+    const user = rows[0];
+    if (!user) return res.status(404).json({ message: 'Utilisateur non trouvé' });
+
+    if (emailLower !== user.email) {
+      const { rows: existing } = await query(
+        'SELECT id FROM auth_users WHERE email = $1 AND id != $2',
+        [emailLower, userId]
+      );
+      if (existing.length > 0) {
+        return res.status(400).json({ message: 'Cet email est déjà utilisé' });
+      }
+    }
+
+    if (newPassword) {
+      if (!currentPassword) {
+        return res.status(400).json({ message: 'Mot de passe actuel requis pour le changer' });
+      }
+      const passwordValide = await bcrypt.compare(currentPassword, user.password_hash);
+      if (!passwordValide) {
+        return res.status(401).json({ message: 'Mot de passe actuel incorrect' });
+      }
+      if (typeof newPassword !== 'string' || newPassword.length < 8) {
+        return res.status(400).json({ message: 'Le nouveau mot de passe doit contenir au moins 8 caractères' });
+      }
+      const passwordHash = await bcrypt.hash(newPassword, 10);
+      await query('UPDATE auth_users SET email = $1, password_hash = $2, updated_at = NOW() WHERE id = $3', [emailLower, passwordHash, userId]);
+    } else {
+      await query('UPDATE auth_users SET email = $1, updated_at = NOW() WHERE id = $2', [emailLower, userId]);
+    }
+
+    const token = jwt.sign({ sub: String(userId) }, getSecret(), {
+      expiresIn: SESSION_SECONDS,
+      issuer: 'anjoma-api',
+      audience: 'anjomacenter',
+    });
+    setSessionCookie(res, token);
+    res.json({ user: { id: Number(userId), email: emailLower } });
+  } catch (error) {
+    res.status(500).json({ message: 'Impossible de mettre à jour le profil' });
+  }
+};
+
 export const logout = (_req, res) => {
   const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
   res.setHeader(

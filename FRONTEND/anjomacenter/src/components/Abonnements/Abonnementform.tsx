@@ -167,16 +167,14 @@ export default function Abonnementform() {
                   <span className={iconClass}>
                     <CheckCircle size={22} aria-hidden="true" />
                   </span>
-                  <select
+                  <input
                     id="statut"
+                    type="text"
                     value={statut}
                     onChange={(e) => setStatut(e.target.value)}
-                    className={`${fieldClass} appearance-none pl-14`}
-                  >
-                    <option value="">Choisir un statut</option>
-                    <option value="ACTIF">Actif</option>
-                    <option value="EXPIRÉ">Expiré</option>
-                  </select>
+                    placeholder="ex: ACTIF, EXPIRÉ"
+                    className={`${fieldClass} pl-14`}
+                  />
                 </div>
               </div>
 
@@ -244,19 +242,14 @@ export default function Abonnementform() {
                   <span className={iconClass}>
                     <Wifi size={22} aria-hidden="true" />
                   </span>
-                  <select
+                  <input
                     id="offre"
+                    type="text"
                     value={offre}
                     onChange={(e) => setOffre(e.target.value)}
-                    className={`${fieldClass} appearance-none pl-14`}
-                  >
-                    <option value="">Choisir une offre</option>
-                    <option value="Option 1">Option 1</option>
-                    <option value="Option 2">Option 2</option>
-                    <option value="Option 4">Option 4</option>
-                    <option value="Option 5">Option 5</option>
-                    <option value="Offre horaire">Offre horaire</option>
-                  </select>
+                    placeholder="ex: Option 1, Offre horaire..."
+                    className={`${fieldClass} pl-14`}
+                  />
                 </div>
               </div>
 

@@ -10,11 +10,13 @@ export interface CaisseOperation {
   motif: string;
   source: CaisseOperationSource;
   client: string | null;
+  montantRecette?: number;
+  montantDepense?: number;
 }
 
 export interface CaisseOperationInput {
   type: CaisseOperationType;
   montant: number;
   date_operation: string;
-  motif: string;
+  motif?: string;
 }

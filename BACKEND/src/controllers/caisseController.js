@@ -67,15 +67,16 @@ export const createOperationCaisse = async (req, res) => {
     if (!dateValide) {
       return res.status(400).json({ message: 'Date invalide' });
     }
-    if (typeof motif !== 'string' || !motif.trim() || motif.trim().length > 300) {
-      return res.status(400).json({ message: 'Le motif est obligatoire (300 caractères maximum)' });
-    }
+    const motifValeur =
+      typeof motif === 'string' && motif.trim()
+        ? motif.trim()
+        : 'Opération de caisse';
 
     const { rows } = await query(
       `INSERT INTO caisse_operations (type, montant, date_operation, motif)
        VALUES ($1, $2, $3::DATE, $4)
        RETURNING id, type, montant, date_operation, motif`,
-      [type, montant, date_operation, motif.trim()]
+      [type, montant, date_operation, motifValeur]
     );
     const operation = rows[0];
     res.status(201).json({
@@ -113,16 +114,17 @@ export const updateOperationCaisse = async (req, res) => {
     if (!dateValide) {
       return res.status(400).json({ message: 'Date invalide' });
     }
-    if (typeof motif !== 'string' || !motif.trim() || motif.trim().length > 300) {
-      return res.status(400).json({ message: 'Le motif est obligatoire (300 caractères maximum)' });
-    }
+    const motifValeur =
+      typeof motif === 'string' && motif.trim()
+        ? motif.trim()
+        : 'Opération de caisse';
 
     const { rows } = await query(
       `UPDATE caisse_operations
        SET type = $2, montant = $3, date_operation = $4::DATE, motif = $5
        WHERE id = $1
        RETURNING id, type, montant, date_operation, motif`,
-      [id, type, montant, date_operation, motif.trim()]
+      [id, type, montant, date_operation, motifValeur]
     );
     if (rows.length === 0) {
       return res.status(404).json({ message: 'Opération non trouvée' });

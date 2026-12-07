@@ -37,7 +37,7 @@ export function Sidebare() {
   };
 
   return (
-    <aside className="sticky top-0 flex h-screen w-60 shrink-0 self-start flex-col gap-12 bg-slate-900 text-white shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
+    <aside className="sticky top-0 flex h-195 w-60 shrink-0 self-start flex-col gap-12 bg-slate-900 text-white shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
       <div className="flex h-20 items-center gap-3 border-b border-slate-700 px-5">
         <img
           src={logo}
@@ -47,7 +47,7 @@ export function Sidebare() {
 
         <div>
           <h1 className="text-sm font-bold">ANJOMA WIFI</h1>
-          <p className="text-xs text-slate-400">Zone Center</p>
+          <p className="text-xs text-slate-400">Zone</p>
         </div>
       </div>
 

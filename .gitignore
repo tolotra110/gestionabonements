@@ -1,0 +1,38 @@
+# Variables d'environnement (racine)
+.env
+.env.*
+!.env.example
+
+# Dépendances
+node_modules/
+
+# Build / dist
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Tests
+coverage/
+
+# Cache
+*.tsbuildinfo
+.eslintcache
+
+# Fichiers temporaires
+tmp/
+temp/
+*.tmp
+
+# Vercel / Netlify
+.vercel/
+.netlify/
