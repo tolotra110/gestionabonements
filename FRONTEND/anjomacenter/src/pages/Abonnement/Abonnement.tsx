@@ -92,7 +92,7 @@ export default function Abonnement() {
   };
 
   return (
-    <div className="flex min-h-screen bg-background">
+    <div className=" min-h-screen   w-full bg-background">
       <Sidebare />
         <div className="ml-60 min-w-0">
         <Navbar />

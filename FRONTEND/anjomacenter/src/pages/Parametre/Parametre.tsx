@@ -89,10 +89,10 @@ export default function Parametre() {
   }
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className=" min-h-screen   w-full bg-slate-50">
       <Sidebare />
 
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 ml-60 ">
         <Navbar />
 
         <main className="p-6">

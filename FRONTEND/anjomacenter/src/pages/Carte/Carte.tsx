@@ -78,7 +78,7 @@ export default function Cartes() {
   }, [abonnement, error, id, imprimerAutomatiquement, loading]);
 
   return (
-    <div className="flex">
+    <div className="min-h-screen w-full bg-slate-50">
       <Sidebare />
         <div className="ml-60 min-w-0">
         <Navbar />

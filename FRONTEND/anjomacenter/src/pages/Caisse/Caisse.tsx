@@ -521,7 +521,7 @@ export default function Caisse() {
   const datesInvalides = Boolean(dateDebut && dateFin && dateDebut > dateFin);
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="min-h-screen   w-full bg-slate-50">
       <Sidebare />
         <div className="ml-60 min-w-0">
         <Navbar />

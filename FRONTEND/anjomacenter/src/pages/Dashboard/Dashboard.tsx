@@ -48,7 +48,7 @@ export default function Dashboard() {
   );
 
   return (
-    <div className="flex overflow-hidden">
+    <div className="min-h-screen w-full bg-slate-50">
       <Sidebare />
        <div className="ml-60 min-w-0">
         <Navbar />
