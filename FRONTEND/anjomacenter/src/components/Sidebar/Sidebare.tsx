@@ -11,6 +11,16 @@ import {
 } from "lucide-react";
 import logo from "../../assets/images/anjoma.jpg";
 import { useAuth } from "../../contexts/auth";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "../ui/alert-dialog";
 
 const listitem = [
   { id: 1, icone: LayoutDashboardIcon, libelle: "Dashboard", chemin: "/dashboard" },
@@ -25,6 +35,7 @@ export function Sidebare() {
   const navigate = useNavigate();
   const { logout } = useAuth();
   const [logoutError, setLogoutError] = useState<string | null>(null);
+  const [confirmOpen, setConfirmOpen] = useState(false);
 
   const handleLogout = async () => {
     setLogoutError(null);
@@ -37,7 +48,7 @@ export function Sidebare() {
   };
 
   return (
-    <aside className="sticky top-0 flex h-195 w-60 shrink-0 self-start flex-col gap-12 bg-slate-900 text-white shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
+<aside className="fixed left-0 top-0 z-50 flex h-screen w-60 shrink-0 flex-col gap-12 bg-slate-900 text-white shadow-[0_8px_30px_rgba(0,0,0,0.4)]">
       <div className="flex h-20 items-center gap-3 border-b border-slate-700 px-5">
         <img
           src={logo}
@@ -72,12 +83,28 @@ export function Sidebare() {
         {logoutError && <p role="alert" className="px-3 text-xs text-rose-300">{logoutError}</p>}
         <button
           type="button"
-          onClick={() => void handleLogout()}
+          onClick={() => setConfirmOpen(true)}
           className="mt-auto flex h-10 w-full items-center gap-3 rounded-lg px-3 text-sm transition-colors hover:bg-blue-700"
         >
           <LogOutIcon className="h-5 w-5 shrink-0" />
           Deconnexion
         </button>
+        <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Confirmer la deconnexion</AlertDialogTitle>
+              <AlertDialogDescription>
+                Etes-vous sur de vouloir vous deconnecter ?
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Annuler</AlertDialogCancel>
+              <AlertDialogAction onClick={() => void handleLogout()}>
+                Deconnexion
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </nav>
     </aside>
   );
