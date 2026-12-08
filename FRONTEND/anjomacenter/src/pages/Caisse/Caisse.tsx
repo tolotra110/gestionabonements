@@ -619,6 +619,16 @@ export default function Caisse() {
                 <Download />
                 Exporter Excel
               </Button>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => window.print()}
+                disabled={loading}
+                className="border-slate-200 bg-white text-slate-700 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+              >
+                <Printer />
+                Imprimer PDF
+              </Button>
             </div>
           </section>
 
