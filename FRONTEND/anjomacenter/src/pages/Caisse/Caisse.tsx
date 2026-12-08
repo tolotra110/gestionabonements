@@ -116,6 +116,8 @@ function Statistique({
   valeur: string;
   icon: React.ReactNode;
 }) {
+  const datesInvalides = Boolean(dateDebut && dateFin && dateDebut > dateFin);
+
   return (
     <Card className="gap-0 border-blue-100 bg-white py-4 shadow-sm shadow-slate-200/50">
       <CardHeader className="flex flex-row items-center justify-between px-4 pb-0">
@@ -185,6 +187,8 @@ function FormulaireOperation({
       setSaving(false);
     }
   };
+
+  const datesInvalides = Boolean(dateDebut && dateFin && dateDebut > dateFin);
 
   return (
     <Card className="gap-0 border-blue-100 bg-white shadow-sm shadow-slate-200/50">
@@ -308,6 +312,8 @@ function ModifierOperationDialog({
     }
   };
 
+  const datesInvalides = Boolean(dateDebut && dateFin && dateDebut > dateFin);
+
   return (
     <Dialog open onOpenChange={(open: boolean) => !open && onClose()}>
       <DialogContent className="sm:max-w-md">
@@ -400,7 +406,9 @@ export default function Caisse() {
         if (active) setLoading(false);
       });
 
-    return () => {
+    const datesInvalides = Boolean(dateDebut && dateFin && dateDebut > dateFin);
+
+  return () => {
       active = false;
     };
   }, []);
@@ -411,7 +419,9 @@ export default function Caisse() {
       window.print();
       setOperationAImprimer(null);
     }, 100);
-    return () => window.clearTimeout(timer);
+    const datesInvalides = Boolean(dateDebut && dateFin && dateDebut > dateFin);
+
+  return () => window.clearTimeout(timer);
   }, [operationAImprimer]);
 
   const operationsAvecSolde = useMemo(() => {
@@ -542,6 +552,8 @@ export default function Caisse() {
     win.focus();
     win.print();
   };
+
+  const datesInvalides = Boolean(dateDebut && dateFin && dateDebut > dateFin);
 
   return (
     <div className="min-h-screen   w-full bg-slate-50">
