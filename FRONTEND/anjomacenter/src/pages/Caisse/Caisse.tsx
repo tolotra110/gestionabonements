@@ -116,7 +116,7 @@ function Statistique({
   valeur: string;
   icon: React.ReactNode;
 }) {
-  const datesInvalides = Boolean(dateDebut && dateFin && dateDebut > dateFin);
+ 
 
   return (
     <Card className="gap-0 border-blue-100 bg-white py-4 shadow-sm shadow-slate-200/50">
@@ -188,7 +188,7 @@ function FormulaireOperation({
     }
   };
 
-  const datesInvalides = Boolean(dateDebut && dateFin && dateDebut > dateFin);
+  
 
   return (
     <Card className="gap-0 border-blue-100 bg-white shadow-sm shadow-slate-200/50">
@@ -312,7 +312,7 @@ function ModifierOperationDialog({
     }
   };
 
-  const datesInvalides = Boolean(dateDebut && dateFin && dateDebut > dateFin);
+ 
 
   return (
     <Dialog open onOpenChange={(open: boolean) => !open && onClose()}>
