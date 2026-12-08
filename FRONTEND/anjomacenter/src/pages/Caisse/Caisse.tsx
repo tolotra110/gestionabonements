@@ -518,7 +518,30 @@ export default function Caisse() {
     XLSX.writeFile(workbook, "operations-caisse.xlsx");
   };
 
-  const datesInvalides = Boolean(dateDebut && dateFin && dateDebut > dateFin);
+  const imprimer = () => {
+    const lignes = operationsVisibles
+      .map(
+        (operation, index) => `
+          <tr>
+            <td>${String(index + 1).padStart(3, "0")}</td>
+            <td>${formatDate(operation.date_operation)}</td>
+            <td>${operation.motifUtilisateur}</td>
+            <td>${operation.montantDepense}</td>
+            <td>${operation.montantRecette}</td>
+            <td>${operation.solde}</td>
+          </tr>`,
+      )
+      .join("");
+    const html = `<!DOCTYPE html><html><head><title>Operations caisse</title>
+      <style>table{width:100%;border-collapse:collapse}th,td{border:1px solid #ccc;padding:6px;text-align:left}th{background:#f3f4f6}</style>
+      </head><body><h2>Operations de caisse</h2><table><thead><tr><th>N°</th><th>Date</th><th>Motif</th><th>Depense</th><th>Recette</th><th>Solde</th></tr></thead><tbody>${lignes}</tbody></table></body></html>`;
+    const win = window.open("", "_blank");
+    if (!win) return;
+    win.document.write(html);
+    win.document.close();
+    win.focus();
+    win.print();
+  };
 
   return (
     <div className="min-h-screen   w-full bg-slate-50">
@@ -622,7 +645,7 @@ export default function Caisse() {
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => window.print()}
+                onClick={imprimer}
                 disabled={loading}
                 className="border-slate-200 bg-white text-slate-700 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
               >
