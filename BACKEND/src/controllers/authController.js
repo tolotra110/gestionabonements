@@ -12,12 +12,14 @@ const getSecret = () => {
   }
   return secret;
 };
-
 const setSessionCookie = (res, token) => {
-  const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+  const isProduction = process.env.NODE_ENV === 'production';
+  const sameSite = isProduction ? 'None' : 'Lax';
+  const secure = isProduction ? '; Secure' : '';
+
   res.setHeader(
     'Set-Cookie',
-    `${COOKIE_NAME}=${token}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_SECONDS}${secure}`
+    `${COOKIE_NAME}=${token}; HttpOnly; SameSite=${sameSite}; Path=/; Max-Age=${SESSION_SECONDS}${secure}`
   );
 };
 
@@ -114,10 +116,14 @@ export const updateProfile = async (req, res) => {
 };
 
 export const logout = (_req, res) => {
-  const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+  const isProduction = process.env.NODE_ENV === 'production';
+  const sameSite = isProduction ? 'None' : 'Lax';
+  const secure = isProduction ? '; Secure' : '';
+
   res.setHeader(
     'Set-Cookie',
-    `${COOKIE_NAME}=; HttpOnly; SameSite=Lax; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT${secure}`
+    `${COOKIE_NAME}=; HttpOnly; SameSite=${sameSite}; Path=/; Max-Age=0; Expires=Thu, 01 Jan 1970 00:00:00 GMT${secure}`
   );
+
   res.status(204).end();
 };
