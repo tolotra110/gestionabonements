@@ -406,7 +406,7 @@ export default function Caisse() {
         if (active) setLoading(false);
       });
 
-    const datesInvalides = Boolean(dateDebut && dateFin && dateDebut > dateFin);
+    
 
   return () => {
       active = false;
@@ -419,7 +419,8 @@ export default function Caisse() {
       window.print();
       setOperationAImprimer(null);
     }, 100);
-    const datesInvalides = Boolean(dateDebut && dateFin && dateDebut > dateFin);
+    
+
 
   return () => window.clearTimeout(timer);
   }, [operationAImprimer]);
@@ -553,7 +554,7 @@ export default function Caisse() {
     win.print();
   };
 
-  const datesInvalides = Boolean(dateDebut && dateFin && dateDebut > dateFin);
+  
 
   return (
     <div className="min-h-screen   w-full bg-slate-50">
@@ -667,11 +668,7 @@ export default function Caisse() {
             </div>
           </section>
 
-          {datesInvalides && (
-            <p role="alert" className="text-sm text-destructive">
-              La date de début doit précéder la date de fin.
-            </p>
-          )}
+       
           {error && (
             <p role="alert" className="rounded-md border border-destructive/20 p-3 text-sm text-destructive">
               {error}
