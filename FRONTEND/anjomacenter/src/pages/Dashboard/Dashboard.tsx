@@ -50,7 +50,7 @@ export default function Dashboard() {
   return (
     <div className="flex overflow-hidden">
       <Sidebare />
-      <div className="min-w-0 flex-1">
+       <div className="ml-60 min-w-0">
         <Navbar />
         <div className="p-6">
           <h1 className="ml-3 mb-2 text-2xl font-bold text-gray-800">Dashboard</h1>

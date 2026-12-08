@@ -523,7 +523,7 @@ export default function Caisse() {
   return (
     <div className="flex min-h-screen bg-slate-50">
       <Sidebare />
-      <div className="min-w-0 flex-1">
+        <div className="ml-60 min-w-0">
         <Navbar />
         <main className="space-y-5 p-4 sm:p-6">
           <header className="flex flex-col gap-1">

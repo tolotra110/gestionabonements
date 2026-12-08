@@ -80,7 +80,7 @@ export default function Cartes() {
   return (
     <div className="flex">
       <Sidebare />
-      <div className="flex-1">
+        <div className="ml-60 min-w-0">
         <Navbar />
         <div className="p-6">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-4">

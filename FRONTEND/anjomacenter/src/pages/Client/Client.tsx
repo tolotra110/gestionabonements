@@ -85,7 +85,7 @@ export function Client() {
     <div className="flex min-h-screen bg-slate-50">
       <Sidebare />
 
-      <div className="flex-1">
+        <div className="ml-60 min-w-0">
         <Navbar />
 
         <div className="p-4">
